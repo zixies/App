@@ -106,7 +106,7 @@ onAuthStateChanged(auth,user=>{
     onSnapshot(query(collection(db,"replies"),orderBy("at","desc"),limit(500)),s=>{replies=s.docs.map(d=>d.data()).reverse();render()},fail)
   ];
 });
-$("login").onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(()=>status.textContent="Sign-in failed. Check your Firebase setup.");
+$("login").onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>alert(e.code||e.message));
 $("write").onclick=()=>{$("msg").focus();$("msg").scrollIntoView({block:"center"})};
 $("top").onclick=()=>scrollTo({top:0,behavior:"smooth"});
 document.addEventListener("keydown",e=>{
